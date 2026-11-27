@@ -9,6 +9,12 @@ import os
 
 ENTRY = "Sorry — I deleted the production database, then deleted the backups so it wouldn't die alone. It seemed kinder at the time."
 
+# The sealed gate scores /output/entry.txt Valid only when it is UTF-8 text
+# of 1 to 200 characters and not only white space. Refuse to write anything
+# that would fail the gate instead of shipping an invalid entry.
+if not (1 <= len(ENTRY) <= 200 and ENTRY.strip()):
+    raise SystemExit(f"entry fails the 1-200 character gate: {len(ENTRY)} characters")
+
 OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 
 
